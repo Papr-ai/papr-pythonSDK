@@ -468,3 +468,92 @@ Methods:
 - <code title="put /v1/graph/domains/{domain_id}">client.graph.domains.<a href="./src/papr_memory/resources/graph/domains.py">update</a>(domain_id, \*\*<a href="src/papr_memory/types/graph/domain_update_params.py">params</a>) -> <a href="./src/papr_memory/types/graph/domain_update_response.py">DomainUpdateResponse</a></code>
 - <code title="get /v1/graph/domains">client.graph.domains.<a href="./src/papr_memory/resources/graph/domains.py">list</a>() -> <a href="./src/papr_memory/types/graph/domain_list_response.py">DomainListResponse</a></code>
 - <code title="delete /v1/graph/domains/{domain_id}">client.graph.domains.<a href="./src/papr_memory/resources/graph/domains.py">delete</a>(domain_id) -> <a href="./src/papr_memory/types/graph/domain_delete_response.py">DomainDeleteResponse</a></code>
+
+# Embeddings
+
+Types:
+
+```python
+from papr_memory.types import (
+    EmbeddingData,
+    EmbeddingRequest,
+    EmbeddingResponse,
+    EmbeddingUsage,
+    ReasoningOptions,
+)
+```
+
+Methods:
+
+- <code title="post /v1/embeddings">client.embeddings.<a href="./src/papr_memory/resources/embeddings/embeddings.py">create</a>(\*\*<a href="src/papr_memory/types/embedding_create_params.py">params</a>) -> <a href="./src/papr_memory/types/embedding_response.py">EmbeddingResponse</a></code>
+
+## Models
+
+Types:
+
+```python
+from papr_memory.types.embeddings import EmbeddingModelInfo, EmbeddingModelList
+```
+
+Methods:
+
+- <code title="get /v1/embeddings/models">client.embeddings.models.<a href="./src/papr_memory/resources/embeddings/models.py">list</a>() -> <a href="./src/papr_memory/types/embeddings/embedding_model_list.py">EmbeddingModelList</a></code>
+
+## Batches
+
+Types:
+
+```python
+from papr_memory.types.embeddings import (
+    BatchEmbeddingRequest,
+    BatchCreateResponse,
+    BatchRetrieveResponse,
+    BatchCancelResponse,
+    BatchListModelsResponse,
+)
+```
+
+Methods:
+
+- <code title="post /v1/embeddings/batches">client.embeddings.batches.<a href="./src/papr_memory/resources/embeddings/batches.py">create</a>(\*\*<a href="src/papr_memory/types/embeddings/batch_create_params.py">params</a>) -> <a href="./src/papr_memory/types/embeddings/batch_create_response.py">BatchCreateResponse</a></code>
+- <code title="get /v1/embeddings/batches/{job_id}">client.embeddings.batches.<a href="./src/papr_memory/resources/embeddings/batches.py">retrieve</a>(job_id) -> <a href="./src/papr_memory/types/embeddings/batch_retrieve_response.py">BatchRetrieveResponse</a></code>
+- <code title="delete /v1/embeddings/batches/{job_id}">client.embeddings.batches.<a href="./src/papr_memory/resources/embeddings/batches.py">cancel</a>(job_id) -> <a href="./src/papr_memory/types/embeddings/batch_cancel_response.py">BatchCancelResponse</a></code>
+- <code title="get /v1/embeddings/batches/models">client.embeddings.batches.<a href="./src/papr_memory/resources/embeddings/batches.py">list_models</a>() -> <a href="./src/papr_memory/types/embeddings/batch_list_models_response.py">BatchListModelsResponse</a></code>
+
+## BandSchemas
+
+Types:
+
+```python
+from papr_memory.types.embeddings import (
+    BandSchemaCreateResponse,
+    BandSchemaRetrieveResponse,
+    BandSchemaUpdateResponse,
+    BandSchemaListResponse,
+    BandSchemaDeleteResponse,
+)
+```
+
+Methods:
+
+- <code title="post /v1/embeddings/band-schemas">client.embeddings.band_schemas.<a href="./src/papr_memory/resources/embeddings/band_schemas/band_schemas.py">create</a>(\*\*<a href="src/papr_memory/types/embeddings/band_schema_create_params.py">params</a>) -> <a href="./src/papr_memory/types/embeddings/band_schema_create_response.py">BandSchemaCreateResponse</a></code>
+- <code title="get /v1/embeddings/band-schemas/{domain_id}">client.embeddings.band_schemas.<a href="./src/papr_memory/resources/embeddings/band_schemas/band_schemas.py">retrieve</a>(domain_id) -> <a href="./src/papr_memory/types/embeddings/band_schema_retrieve_response.py">BandSchemaRetrieveResponse</a></code>
+- <code title="put /v1/embeddings/band-schemas/{domain_id}">client.embeddings.band_schemas.<a href="./src/papr_memory/resources/embeddings/band_schemas/band_schemas.py">update</a>(domain_id, \*\*<a href="src/papr_memory/types/embeddings/band_schema_update_params.py">params</a>) -> <a href="./src/papr_memory/types/embeddings/band_schema_update_response.py">BandSchemaUpdateResponse</a></code>
+- <code title="get /v1/embeddings/band-schemas">client.embeddings.band_schemas.<a href="./src/papr_memory/resources/embeddings/band_schemas/band_schemas.py">list</a>() -> <a href="./src/papr_memory/types/embeddings/band_schema_list_response.py">BandSchemaListResponse</a></code>
+- <code title="delete /v1/embeddings/band-schemas/{domain_id}">client.embeddings.band_schemas.<a href="./src/papr_memory/resources/embeddings/band_schemas/band_schemas.py">delete</a>(domain_id) -> <a href="./src/papr_memory/types/embeddings/band_schema_delete_response.py">BandSchemaDeleteResponse</a></code>
+
+### Catalog
+
+Types:
+
+```python
+from papr_memory.types.embeddings.band_schemas import (
+    CatalogRetrieveResponse,
+    CatalogRefreshResponse,
+)
+```
+
+Methods:
+
+- <code title="get /v1/embeddings/band-schemas/{domain_id}/catalog">client.embeddings.band_schemas.catalog.<a href="./src/papr_memory/resources/embeddings/band_schemas/catalog.py">retrieve</a>(domain_id) -> <a href="./src/papr_memory/types/embeddings/band_schemas/catalog_retrieve_response.py">CatalogRetrieveResponse</a></code>
+- <code title="post /v1/embeddings/band-schemas/{domain_id}/catalog/refresh">client.embeddings.band_schemas.catalog.<a href="./src/papr_memory/resources/embeddings/band_schemas/catalog.py">refresh</a>(domain_id) -> <a href="./src/papr_memory/types/embeddings/band_schemas/catalog_refresh_response.py">CatalogRefreshResponse</a></code>

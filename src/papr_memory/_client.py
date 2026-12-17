@@ -54,6 +54,7 @@ if TYPE_CHECKING:
         messages,
         namespace,
         telemetry,
+        embeddings,
         organization,
     )
     from .resources.me import MeResource, AsyncMeResource
@@ -74,6 +75,7 @@ if TYPE_CHECKING:
     from .resources.graph.graph import GraphResource, AsyncGraphResource
     from .resources.messages.messages import MessagesResource, AsyncMessagesResource
     from .resources.namespace.namespace import NamespaceResource, AsyncNamespaceResource
+    from .resources.embeddings.embeddings import EmbeddingsResource, AsyncEmbeddingsResource
     from .resources.organization.organization import OrganizationResource, AsyncOrganizationResource
 
 __all__ = ["Timeout", "Transport", "ProxiesTypes", "RequestOptions", "Papr", "AsyncPapr", "Client", "AsyncClient"]
@@ -271,6 +273,12 @@ class Papr(SyncAPIClient):
         from .resources.graph import GraphResource
 
         return GraphResource(self)
+
+    @cached_property
+    def embeddings(self) -> EmbeddingsResource:
+        from .resources.embeddings import EmbeddingsResource
+
+        return EmbeddingsResource(self)
 
     @cached_property
     def with_raw_response(self) -> PaprWithRawResponse:
@@ -620,6 +628,12 @@ class AsyncPapr(AsyncAPIClient):
         return AsyncGraphResource(self)
 
     @cached_property
+    def embeddings(self) -> AsyncEmbeddingsResource:
+        from .resources.embeddings import AsyncEmbeddingsResource
+
+        return AsyncEmbeddingsResource(self)
+
+    @cached_property
     def with_raw_response(self) -> AsyncPaprWithRawResponse:
         return AsyncPaprWithRawResponse(self)
 
@@ -893,6 +907,12 @@ class PaprWithRawResponse:
 
         return GraphResourceWithRawResponse(self._client.graph)
 
+    @cached_property
+    def embeddings(self) -> embeddings.EmbeddingsResourceWithRawResponse:
+        from .resources.embeddings import EmbeddingsResourceWithRawResponse
+
+        return EmbeddingsResourceWithRawResponse(self._client.embeddings)
+
 
 class AsyncPaprWithRawResponse:
     _client: AsyncPapr
@@ -1013,6 +1033,12 @@ class AsyncPaprWithRawResponse:
         from .resources.graph import AsyncGraphResourceWithRawResponse
 
         return AsyncGraphResourceWithRawResponse(self._client.graph)
+
+    @cached_property
+    def embeddings(self) -> embeddings.AsyncEmbeddingsResourceWithRawResponse:
+        from .resources.embeddings import AsyncEmbeddingsResourceWithRawResponse
+
+        return AsyncEmbeddingsResourceWithRawResponse(self._client.embeddings)
 
 
 class PaprWithStreamedResponse:
@@ -1135,6 +1161,12 @@ class PaprWithStreamedResponse:
 
         return GraphResourceWithStreamingResponse(self._client.graph)
 
+    @cached_property
+    def embeddings(self) -> embeddings.EmbeddingsResourceWithStreamingResponse:
+        from .resources.embeddings import EmbeddingsResourceWithStreamingResponse
+
+        return EmbeddingsResourceWithStreamingResponse(self._client.embeddings)
+
 
 class AsyncPaprWithStreamedResponse:
     _client: AsyncPapr
@@ -1255,6 +1287,12 @@ class AsyncPaprWithStreamedResponse:
         from .resources.graph import AsyncGraphResourceWithStreamingResponse
 
         return AsyncGraphResourceWithStreamingResponse(self._client.graph)
+
+    @cached_property
+    def embeddings(self) -> embeddings.AsyncEmbeddingsResourceWithStreamingResponse:
+        from .resources.embeddings import AsyncEmbeddingsResourceWithStreamingResponse
+
+        return AsyncEmbeddingsResourceWithStreamingResponse(self._client.embeddings)
 
 
 Client = Papr

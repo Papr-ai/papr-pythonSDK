@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import typing_extensions
 from typing import Dict, Iterable, Optional
 
 import httpx
@@ -49,6 +50,7 @@ class DomainsResource(SyncAPIResource):
         """
         return DomainsResourceWithStreamingResponse(self)
 
+    @typing_extensions.deprecated("deprecated")
     def create(
         self,
         *,
@@ -67,7 +69,8 @@ class DomainsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DomainCreateResponse:
         """
-        Create a custom domain
+        Deprecated: use `POST /v1/embeddings/band-schemas`
+        (client.embeddings.band_schemas).
 
         Args:
           description: What this domain models.
@@ -116,6 +119,7 @@ class DomainsResource(SyncAPIResource):
             cast_to=DomainCreateResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     def retrieve(
         self,
         domain_id: str,
@@ -128,7 +132,8 @@ class DomainsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DomainRetrieveResponse:
         """
-        Get a single domain by id
+        Deprecated: use `GET /v1/embeddings/band-schemas/{domain_id}`
+        (client.embeddings.band_schemas).
 
         Args:
           extra_headers: Send extra headers
@@ -149,6 +154,7 @@ class DomainsResource(SyncAPIResource):
             cast_to=DomainRetrieveResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     def update(
         self,
         domain_id: str,
@@ -166,7 +172,8 @@ class DomainsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DomainUpdateResponse:
         """
-        Update name, description, or signal_multipliers for a custom domain
+        Deprecated: use `PUT /v1/embeddings/band-schemas/{domain_id}`
+        (client.embeddings.band_schemas).
 
         Args:
           catalog_config: Catalog settings on a domain.
@@ -208,6 +215,7 @@ class DomainsResource(SyncAPIResource):
             cast_to=DomainUpdateResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     def list(
         self,
         *,
@@ -218,7 +226,10 @@ class DomainsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DomainListResponse:
-        """List available domains (builtins + caller's custom domains)"""
+        """
+        Deprecated: use `GET /v1/embeddings/band-schemas`
+        (client.embeddings.band_schemas).
+        """
         return self._get(
             "/v1/graph/domains",
             options=make_request_options(
@@ -227,6 +238,7 @@ class DomainsResource(SyncAPIResource):
             cast_to=DomainListResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     def delete(
         self,
         domain_id: str,
@@ -239,7 +251,8 @@ class DomainsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DomainDeleteResponse:
         """
-        Delete a custom domain
+        Deprecated: use `DELETE /v1/embeddings/band-schemas/{domain_id}`
+        (client.embeddings.band_schemas).
 
         Args:
           extra_headers: Send extra headers
@@ -281,6 +294,7 @@ class AsyncDomainsResource(AsyncAPIResource):
         """
         return AsyncDomainsResourceWithStreamingResponse(self)
 
+    @typing_extensions.deprecated("deprecated")
     async def create(
         self,
         *,
@@ -299,7 +313,8 @@ class AsyncDomainsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DomainCreateResponse:
         """
-        Create a custom domain
+        Deprecated: use `POST /v1/embeddings/band-schemas`
+        (client.embeddings.band_schemas).
 
         Args:
           description: What this domain models.
@@ -348,6 +363,7 @@ class AsyncDomainsResource(AsyncAPIResource):
             cast_to=DomainCreateResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     async def retrieve(
         self,
         domain_id: str,
@@ -360,7 +376,8 @@ class AsyncDomainsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DomainRetrieveResponse:
         """
-        Get a single domain by id
+        Deprecated: use `GET /v1/embeddings/band-schemas/{domain_id}`
+        (client.embeddings.band_schemas).
 
         Args:
           extra_headers: Send extra headers
@@ -381,6 +398,7 @@ class AsyncDomainsResource(AsyncAPIResource):
             cast_to=DomainRetrieveResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     async def update(
         self,
         domain_id: str,
@@ -398,7 +416,8 @@ class AsyncDomainsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DomainUpdateResponse:
         """
-        Update name, description, or signal_multipliers for a custom domain
+        Deprecated: use `PUT /v1/embeddings/band-schemas/{domain_id}`
+        (client.embeddings.band_schemas).
 
         Args:
           catalog_config: Catalog settings on a domain.
@@ -440,6 +459,7 @@ class AsyncDomainsResource(AsyncAPIResource):
             cast_to=DomainUpdateResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     async def list(
         self,
         *,
@@ -450,7 +470,10 @@ class AsyncDomainsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DomainListResponse:
-        """List available domains (builtins + caller's custom domains)"""
+        """
+        Deprecated: use `GET /v1/embeddings/band-schemas`
+        (client.embeddings.band_schemas).
+        """
         return await self._get(
             "/v1/graph/domains",
             options=make_request_options(
@@ -459,6 +482,7 @@ class AsyncDomainsResource(AsyncAPIResource):
             cast_to=DomainListResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     async def delete(
         self,
         domain_id: str,
@@ -471,7 +495,8 @@ class AsyncDomainsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DomainDeleteResponse:
         """
-        Delete a custom domain
+        Deprecated: use `DELETE /v1/embeddings/band-schemas/{domain_id}`
+        (client.embeddings.band_schemas).
 
         Args:
           extra_headers: Send extra headers
@@ -497,20 +522,30 @@ class DomainsResourceWithRawResponse:
     def __init__(self, domains: DomainsResource) -> None:
         self._domains = domains
 
-        self.create = to_raw_response_wrapper(
-            domains.create,
+        self.create = (  # pyright: ignore[reportDeprecated]
+            to_raw_response_wrapper(
+                domains.create,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.retrieve = to_raw_response_wrapper(
-            domains.retrieve,
+        self.retrieve = (  # pyright: ignore[reportDeprecated]
+            to_raw_response_wrapper(
+                domains.retrieve,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.update = to_raw_response_wrapper(
-            domains.update,
+        self.update = (  # pyright: ignore[reportDeprecated]
+            to_raw_response_wrapper(
+                domains.update,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.list = to_raw_response_wrapper(
-            domains.list,
+        self.list = (  # pyright: ignore[reportDeprecated]
+            to_raw_response_wrapper(
+                domains.list,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.delete = to_raw_response_wrapper(
-            domains.delete,
+        self.delete = (  # pyright: ignore[reportDeprecated]
+            to_raw_response_wrapper(
+                domains.delete,  # pyright: ignore[reportDeprecated],
+            )
         )
 
 
@@ -518,20 +553,30 @@ class AsyncDomainsResourceWithRawResponse:
     def __init__(self, domains: AsyncDomainsResource) -> None:
         self._domains = domains
 
-        self.create = async_to_raw_response_wrapper(
-            domains.create,
+        self.create = (  # pyright: ignore[reportDeprecated]
+            async_to_raw_response_wrapper(
+                domains.create,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.retrieve = async_to_raw_response_wrapper(
-            domains.retrieve,
+        self.retrieve = (  # pyright: ignore[reportDeprecated]
+            async_to_raw_response_wrapper(
+                domains.retrieve,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.update = async_to_raw_response_wrapper(
-            domains.update,
+        self.update = (  # pyright: ignore[reportDeprecated]
+            async_to_raw_response_wrapper(
+                domains.update,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.list = async_to_raw_response_wrapper(
-            domains.list,
+        self.list = (  # pyright: ignore[reportDeprecated]
+            async_to_raw_response_wrapper(
+                domains.list,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.delete = async_to_raw_response_wrapper(
-            domains.delete,
+        self.delete = (  # pyright: ignore[reportDeprecated]
+            async_to_raw_response_wrapper(
+                domains.delete,  # pyright: ignore[reportDeprecated],
+            )
         )
 
 
@@ -539,20 +584,30 @@ class DomainsResourceWithStreamingResponse:
     def __init__(self, domains: DomainsResource) -> None:
         self._domains = domains
 
-        self.create = to_streamed_response_wrapper(
-            domains.create,
+        self.create = (  # pyright: ignore[reportDeprecated]
+            to_streamed_response_wrapper(
+                domains.create,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.retrieve = to_streamed_response_wrapper(
-            domains.retrieve,
+        self.retrieve = (  # pyright: ignore[reportDeprecated]
+            to_streamed_response_wrapper(
+                domains.retrieve,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.update = to_streamed_response_wrapper(
-            domains.update,
+        self.update = (  # pyright: ignore[reportDeprecated]
+            to_streamed_response_wrapper(
+                domains.update,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.list = to_streamed_response_wrapper(
-            domains.list,
+        self.list = (  # pyright: ignore[reportDeprecated]
+            to_streamed_response_wrapper(
+                domains.list,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.delete = to_streamed_response_wrapper(
-            domains.delete,
+        self.delete = (  # pyright: ignore[reportDeprecated]
+            to_streamed_response_wrapper(
+                domains.delete,  # pyright: ignore[reportDeprecated],
+            )
         )
 
 
@@ -560,18 +615,28 @@ class AsyncDomainsResourceWithStreamingResponse:
     def __init__(self, domains: AsyncDomainsResource) -> None:
         self._domains = domains
 
-        self.create = async_to_streamed_response_wrapper(
-            domains.create,
+        self.create = (  # pyright: ignore[reportDeprecated]
+            async_to_streamed_response_wrapper(
+                domains.create,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.retrieve = async_to_streamed_response_wrapper(
-            domains.retrieve,
+        self.retrieve = (  # pyright: ignore[reportDeprecated]
+            async_to_streamed_response_wrapper(
+                domains.retrieve,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.update = async_to_streamed_response_wrapper(
-            domains.update,
+        self.update = (  # pyright: ignore[reportDeprecated]
+            async_to_streamed_response_wrapper(
+                domains.update,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.list = async_to_streamed_response_wrapper(
-            domains.list,
+        self.list = (  # pyright: ignore[reportDeprecated]
+            async_to_streamed_response_wrapper(
+                domains.list,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.delete = async_to_streamed_response_wrapper(
-            domains.delete,
+        self.delete = (  # pyright: ignore[reportDeprecated]
+            async_to_streamed_response_wrapper(
+                domains.delete,  # pyright: ignore[reportDeprecated],
+            )
         )
