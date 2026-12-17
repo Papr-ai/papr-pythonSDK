@@ -24,7 +24,9 @@ from .search_result import SearchResult as SearchResult
 from .user_response import UserResponse as UserResponse
 from .batch_response import BatchResponse as BatchResponse
 from .document_input import DocumentInput as DocumentInput
+from .embedding_data import EmbeddingData as EmbeddingData
 from .namespace_item import NamespaceItem as NamespaceItem
+from .embedding_usage import EmbeddingUsage as EmbeddingUsage
 from .memory_metadata import MemoryMetadata as MemoryMetadata
 from .search_response import SearchResponse as SearchResponse
 from .add_memory_param import AddMemoryParam as AddMemoryParam
@@ -35,6 +37,7 @@ from .memory_get_params import MemoryGetParams as MemoryGetParams
 from .sync_tiers_params import SyncTiersParams as SyncTiersParams
 from .batch_memory_error import BatchMemoryError as BatchMemoryError
 from .context_item_param import ContextItemParam as ContextItemParam
+from .embedding_response import EmbeddingResponse as EmbeddingResponse
 from .schema_list_params import SchemaListParams as SchemaListParams
 from .user_create_params import UserCreateParams as UserCreateParams
 from .user_delete_params import UserDeleteParams as UserDeleteParams
@@ -77,6 +80,7 @@ from .message_store_response import MessageStoreResponse as MessageStoreResponse
 from .schema_create_response import SchemaCreateResponse as SchemaCreateResponse
 from .schema_delete_response import SchemaDeleteResponse as SchemaDeleteResponse
 from .schema_update_response import SchemaUpdateResponse as SchemaUpdateResponse
+from .embedding_create_params import EmbeddingCreateParams as EmbeddingCreateParams
 from .login_initiate_response import LoginInitiateResponse as LoginInitiateResponse
 from .logout_perform_response import LogoutPerformResponse as LogoutPerformResponse
 from .memory_add_batch_params import MemoryAddBatchParams as MemoryAddBatchParams
@@ -84,6 +88,7 @@ from .namespace_create_params import NamespaceCreateParams as NamespaceCreatePar
 from .namespace_delete_params import NamespaceDeleteParams as NamespaceDeleteParams
 from .namespace_list_response import NamespaceListResponse as NamespaceListResponse
 from .namespace_update_params import NamespaceUpdateParams as NamespaceUpdateParams
+from .reasoning_options_param import ReasoningOptionsParam as ReasoningOptionsParam
 from .relationship_item_param import RelationshipItemParam as RelationshipItemParam
 from .sync_get_delta_response import SyncGetDeltaResponse as SyncGetDeltaResponse
 from .sync_get_tiers_response import SyncGetTiersResponse as SyncGetTiersResponse
